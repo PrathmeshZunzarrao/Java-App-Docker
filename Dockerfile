@@ -1,19 +1,15 @@
-# stable official Java runtime base image
-FROM openjdk:17-jdk-alpine
+FROM openjdk:26-ea-24-jdk-slim
 
-# metadata
-LABEL maintainer="your-email@example.com"
-LABEL version="1.0"
-LABEL description="A simple Java application"
-
-# working directory
 WORKDIR /app
 
-# Copy source code into the container
-COPY src/Main.java /app/Main.java
+# Copy everything from your project folder into /app inside container
+COPY .  .
 
-# Compile the Java code
-RUN javac Main.java
+# Compile Java file
+RUN javac src/Main.java
 
-# Run the Java application when the container starts
+EXPOSE 80
+
+# Run the program
 CMD ["java", "Main"]
+
